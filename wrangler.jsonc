@@ -3,6 +3,10 @@
   "name": "cn-check",
   "main": "src/index.ts",
   "compatibility_date": "2026-07-06",
+  // 只通过自定义域名访问：关闭 *.workers.dev 和版本预览 URL，
+  // 这两个默认域名不在 zone 里，WAF 规则管不到。
+  "workers_dev": false,
+  "preview_urls": false,
   // DNS 泄露探测服务（可选，见 dns-probe/）不在此配置，以免在仓库中暴露自有域名：
   //   生产环境：wrangler secret put DNS_PROBE_ZONE / DNS_PROBE_LOOKUP
   //            （或 Dashboard 中添加 Secret 类型变量；明文 Text 变量会被 deploy 覆盖清除）
